@@ -54,7 +54,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. A BrowserPod API key is required in a `.env` file:
+Open `http://localhost:5173` for the home page or `http://localhost:5173/terminal/` for the terminal. A BrowserPod API key is required in a `.env` file:
 
 ```env
 VITE_BP_APIKEY=your_key_here
@@ -197,10 +197,16 @@ src/config-highlight.js — Syntax highlighting for the config editor
 src/ghost-animation.js  — Pre-generated ghost animation frames
 src/local-models.js — WebLLM model catalogue, loading, and streamed inference
 ghostty-config      — Default config (key=value, same format as ~/.config/ghostty/config)
-index.html          — UI shell: terminal container, tab bar, config dialog, inspector, context menu
+terminal/index.html — UI shell: terminal container, tab bar, config dialog, inspector, context menu
+src/docs-pages.js   - Docs content shared by the terminal page and the static docs pages
+site/               - Home, config, theme, platform, comparison and docs pages for search
+  plugin.js         - Vite plugin that serves these pages in dev and writes them at build
+  build.js          - Page list and generated sitemap.xml
+  layout.js         - Shared HTML layout, metadata and structured data
 docs/
   keybinds.md       — Full keybind action reference: implemented, planned, and unsupported
 public/
+  site.css, site.js - Styles and script for the static pages
   themes/           — 516 Ghostty theme files (plain key=value, fetched at boot if theme= is set)
   tree-sitter-ghostty.wasm  — Compiled Tree-sitter grammar for Ghostty config syntax
   tree-sitter.wasm          — Tree-sitter runtime
@@ -221,7 +227,11 @@ Cross-Origin-Embedder-Policy: require-corp
 Cross-Origin-Opener-Policy: same-origin
 ```
 
-These are required for `SharedArrayBuffer`, which BrowserPod uses for its worker communication. If the host cannot set custom headers (e.g. GitHub Pages), the bundled `coi-serviceworker.js` adds them at runtime via a service worker — it is already wired into `index.html`.
+These are required for `SharedArrayBuffer`, which BrowserPod uses for its worker communication. If the host cannot set custom headers (e.g. GitHub Pages), the bundled `coi-serviceworker.js` adds them at runtime via a service worker — it is already wired into `terminal/index.html`.
+
+### Search pages
+
+Every page in `site/` is written as static HTML at build time and added to `sitemap.xml`. Link to `/terminal/?theme=Dracula` to open the terminal with a theme applied. The terminal page is marked `noindex` so the home page is the search result for it.
 
 ## Right-click menu
 

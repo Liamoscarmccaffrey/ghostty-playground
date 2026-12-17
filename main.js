@@ -1699,6 +1699,17 @@ async function main() {
   await init();
 
   const configOpts = loadGhosttyConfig();
+  const pageUrl = new URL(window.location.href);
+  const linkedTheme = pageUrl.searchParams.get('theme');
+  if (linkedTheme) {
+    configOpts.themeName = linkedTheme;
+    configOpts.theme = {};
+    // Keep it for the COI reload
+    if (window.crossOriginIsolated) {
+      pageUrl.searchParams.delete('theme');
+      window.history.replaceState(null, '', pageUrl);
+    }
+  }
   configOpts.explicitTheme = { ...(configOpts.theme ?? {}) };
   const namedTheme = configOpts.themeName ? await loadTheme(configOpts.themeName) : null;
   configOpts.theme = Object.assign(
