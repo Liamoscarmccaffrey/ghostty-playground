@@ -127,6 +127,7 @@ export function layout(page) {
   <link rel="icon" type="image/png" href="/ghostty-icon-small.png">
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
+  <script defer data-domain="ghosttyplayground.com" src="https://plausible.leaningtech.com/js/script.js"></script>
   ${structuredData(page).map(jsonLd).join('\n  ')}
 </head>
 <body>
